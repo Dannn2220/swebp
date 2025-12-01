@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landing Page</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+</head>
+<body class="bg-gray-50 text-gray-800 transition-colors duration-500">
+
+<!--HEADER-->
+  <header class="shadow fixed w-full z-10">
+  <!-- NAVBAR -->
+  <nav class="bg-gray-900 text-white p-4 fixed w-full z-10 top-0 shadow-md flex justify-between items-center">
+    <div class="flex items-center space-x-2">
+    <!--div class="container mx-auto flex justify-between items-center"-->
+      <i data-lucide="home" class="w-6 h-6"></i>
+      <a href="#" class="text-2xl font-bold">Comercial LO-GO</a>
+      </div>
+
+      <div>
+        <a href="#inicio" class="px-4 hover:text-indigo-400 transition">Inicio</a>
+        <a href="#products" class="px-4 hover:text-indigo-400 transition">Productos</a>
+        <a href="#services" class="px-4 hover:text-indigo-400 transition">Servicios</a>
+        <a href="about" class="px-4 hover:text-indigo-400 transition">Sobre Nosotros</a>
+        <button id="btn-contacto" class="hover:text-yellow-400">Contacto</button>
+      </div>
+
+  </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio"  class="h-screen bg-cover bg-[position:center_20%] flex items-center justify-center text-center text-white" style="background-image: url('Comercial_logo.png')">
+    <div class="bg-black/50 p-6 rounded-xl">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4">Bienvenido</h1>
+      <p class="text-lg md:text-xl mb-6">Comercial LO-GO #553D8C</p>
+      <a href="#products" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-3 rounded-lg transition-transform hover:rotate-2">
+        Ver más
+      </a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN KAITO -->
+   <!-- con gradiente -->
+
+  <section id="products" class="py-16 px-6 md:px-20 bg-gradient-to-r from-[#59328A] via-[#7DA7E0] to-[#C8EE7C] ">
+
+  <h2 class="text-3xl font-bold text-center mb-12 text-white">Papeleria y Merceria LO-GO</h2>
+
+<div id="animado" class="opacity-0 transition-opacity duration-1000">
+
+   <div class="flex flex-col md:flex-row gap-4 p-4">
+        <div class="bg-gray-100 p-6 rounded-xl shadow-md transform transition duration-500 hover:scale-105 hover:shadow-blue-500/50 hover:shadow-2xl hover:-translate-y-2">
+        <h3 class="text-xl font-semibold mb-3">Papeleria</h3>
+        <p>se realizan engargolados, engrapados, se cocen cuadernos, etc.</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl shadow-md transform transition duration-500 hover:scale-105 hover:shadow-blue-500/50 hover:shadow-2xl hover:-translate-y-2">
+        <h3 class="text-xl font-semibold mb-3">Novedades</h3>
+        <p>pestanas, bolsas, aretes, etc.</p>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-xl shadow-md transform transition duration-500 hover:scale-105 hover:shadow-blue-500/50 hover:shadow-2xl hover:-translate-y-2">
+        <h3 class="text-xl font-semibold mb-3">Disfraces</h3>
+        <p>se venden en diferentes colores y tamaños</p>
+        </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const div = document.getElementById('animado');
+    const top = div.getBoundingClientRect().top;
+    const alturaPantalla = window.innerHeight;
+    if (top < alturaPantalla) {
+      div.classList.add('opacity-100');
+    }
+  });
+</script>
+
+<!--  Inicialización -->
+    <script>
+      lucide.createIcons(); // para inicializar los iconos
+    </script>
+    
+<!-- Tarjeta modal -->
+<div id="modal-contacto" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white p-6 rounded-lg max-w-sm w-full">
+    <h2 class="text-2xl font-bold mb-4">Contáctanos en:</h2>
+    <p>Email: 202300022@uprr.edu.mx</p>
+    <p>Tel: +52 123 456 7890</p>
+    <button id="cerrar-modal" class="mt-4 bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700">Cerrar</button>
+  </div>
+</div>
+<script>
+  const btn = document.getElementById('btn-contacto');
+  const modal = document.getElementById('modal-contacto');
+  const cerrar = document.getElementById('cerrar-modal');
+
+  btn.addEventListener('click', () => modal.classList.remove('hidden'));
+  cerrar.addEventListener('click', () => modal.classList.add('hidden'));
+</script>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 text-center py-6">
+    <p> © 2025 Dann22. Todos los derechos reservados.</p>
+  </footer>
+</body>
+</html>
